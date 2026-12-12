@@ -13,6 +13,6 @@ OpenSimSearch is an add-on search module for use with the Open Simulator project
   - https://github.com/Misterblue/opensim-docker
 
 ### References
-kcozens. (n.d.). OpenSimSearch.Modules.dll [DLL file]. GitHub. https://github.com/kcozens/OpenSimSearch
+kcozens. (n.d.). OpenSimSearch [Computer software]. GitHub. https://github.com/kcozens/OpenSimSearch
 
 OpenSim. (n.d.). OpenSim [Source code]. GitHub. https://github.com/opensim/opensim
