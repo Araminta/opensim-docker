@@ -3,7 +3,7 @@ OpenSim is a BSD Licensed Open Source project to develop a functioning virtual w
 
 ### Notes
 - For personal use, learning, and testing. No support—use at your own risk (helmet optional). 😄
-- For a more advanced,guided setup, take a look at these repositories:
+- For a more advanced, guided setup, check out these repositories:
   - https://github.com/soup-bowl/opensimulator-docker
   - https://github.com/Misterblue/opensim-docker
 
