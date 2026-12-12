@@ -1,5 +1,5 @@
 services:
-  robust:
+  grid-robust:
     image: minty6120/opensim-robust.latest
     container_name: grid-robust
     networks:
@@ -11,13 +11,13 @@ services:
     expose:
       - 8003 #private/internal
     volumes:
-      - /path/to/start.sh: /opt/opensim/bin/start.sh
+      - /path/to/start.sh:/opt/opensim/bin/start.sh
       - /path/to/Robust.HG.ini:/opt/opensim/bin/Robust.HG.ini
       - /path/to/config-include/osslEnable.ini:/opt/opensim/bin/config-include/osslEnable.ini
     command: ["screen", "-DmS", "robust", "dotnet", "Robust.dll", "--inifile=Robust.HG.ini"]
     restart: unless-stopped
 
-  simulator:
+  grid-opensim:
     image: minty6120/opensim-robust:latest
     container_name: grid-opensim
     networks:
