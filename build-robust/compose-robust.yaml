@@ -1,0 +1,22 @@
+#docker compose -f compose-robust.yaml up -d
+services:
+  opensim-robust:
+    image: minty6120/opensim-robust:latest
+    container_name: opensim-robust
+    ports:
+      - 9000:9000/tcp #public/simulator
+      - 8002:8002/tcp #public/robust
+      - 7000-7099:7000-7099/udp #public/regions
+    expose:
+      - 8003 #private/robust
+    volumes:
+      #Files
+      - /path/to/OpenSim.ini:/opt/opensim/bin/OpenSim.ini
+      - /path/to/Robust.HG.ini:/opt/opensim/bin/Robust.HG.ini
+      - /path/to/GridCommon.ini:/opt/opensim/bin/config-include/GridCommon.ini
+      - /path/to/osslEnable.ini:/opt/opensim/bin/config-include/osslEnable.ini
+      #Folders
+      - /path/to/backup:/opt/opensim/bin/backup #optional for exports
+      - /path/to/Estates:/opt/opensim/bin/Estates
+      - /path/to/Regions:/opt/opensim/bin/Regions
+    restart: unless-stopped

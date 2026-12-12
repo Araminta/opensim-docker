@@ -1,0 +1,18 @@
+#docker compose -f compose-standalone.yaml up -d
+services:
+  opensim-standalone:
+    image: minty6120/opensim-standalone:latest
+    container_name: opensim-standalone
+    ports:
+      - 9000:9000/tcp #simulator
+      - 9000-9010:9000-9010/udp #regions
+    volumes:
+      #Files
+      - /path/to/OpenSim.db:/opt/opensim/bin/OpenSim.db
+      - /path/to/OpenSim.ini:/opt/opensim/bin/OpenSim.ini
+      - /path/to/StandaloneCommon.ini:/opt/opensim/bin/config-include/StandaloneCommon.ini
+      #Folders
+      - /path/to/backup:/opt/opensim/bin/backup #optional for exports
+      - /path/to/Estates:/opt/opensim/bin/Estates #optional
+      - /path/to/Regions:/opt/opensim/bin/Regions
+    restart: unless-stopped

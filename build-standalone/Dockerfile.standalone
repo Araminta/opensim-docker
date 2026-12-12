@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# docker buildx build -f build-standalone/Dockerfile --platform linux/amd64,linux/arm64 --tag opensim-standalone:test .
+# docker buildx build -f build-standalone/Dockerfile.standalone --platform linux/amd64,linux/arm64 --tag opensim-standalone:test .
 
 FROM mcr.microsoft.com/dotnet/runtime:8.0
 
