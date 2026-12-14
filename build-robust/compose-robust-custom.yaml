@@ -5,11 +5,9 @@ services:
     networks:
       default:
       database_network:
-        ipv4_address: IP RESERVATION
     ports:
       - 8002:8002/tcp #public/robust
-    expose:
-      - 8003 #private/internal
+      - 8003:8003/tcp #private/robust
     volumes:
       - /path/to/start.sh:/opt/opensim/bin/start.sh
       - /path/to/Robust.HG.ini:/opt/opensim/bin/Robust.HG.ini
@@ -23,12 +21,12 @@ services:
     networks:
       default:
       database_network:
-        ipv4_address: IP RESERVATION
     ports:
     - 9000:9000/tcp #public/simulator
     - 7000-7010:7000-7010/udp #public/regions
     volumes:
     #Files
+    - /path/to/start.sh:/opt/opensim/bin/start.sh
     - /path/to/OpenSim.ini:/opt/opensim/bin/OpenSim.ini
     - /path/to/config-include/GridCommon.ini:/opt/opensim/bin/config-include/GridCommon.ini
     #Folders
