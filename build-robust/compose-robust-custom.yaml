@@ -1,3 +1,4 @@
+#docker compose -f compose-robust-custom.yaml up -d
 services:
   grid-robust:
     image: minty6120/opensim-robust.latest
