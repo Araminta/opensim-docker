@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# docker buildx build -f build-standalone/Dockerfile.sa-bookworm-dotnet8 --platform linux/amd64,linux/arm64 --tag minty6120/opensim-standalone:bookworm-dotnet8 .
+# docker buildx build -f build-standalone/Dockerfile.sa-bookworm --platform linux/amd64,linux/arm64 --tag minty6120/opensim-standalone:0.9.3.0-bookworm .
 
 FROM mcr.microsoft.com/dotnet/runtime:8.0
 
