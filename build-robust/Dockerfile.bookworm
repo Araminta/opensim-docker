@@ -19,7 +19,7 @@ RUN apt-get update \
   && unzip -q -o /tmp/opensim.zip -d /opt \
   && rm -rf /tmp/opensim.zip
 
-COPY build-robust/app/start.sh OpenSimSearch.Modules.dll /opt/opensim/bin/
+COPY start.sh OpenSimSearch.Modules.dll /opt/opensim/bin/
 RUN chmod +x /opt/opensim/bin/start.sh
 
 WORKDIR /opt/opensim/bin
