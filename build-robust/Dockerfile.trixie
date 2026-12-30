@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1
-# docker buildx build -f build-robust/Dockerfile.trixie --platform linux/amd64,linux/arm64 --tag minty6120/opensim-robust:0.9.3.0-trixie .
+# docker buildx build -f build-robust/Dockerfile.trixie --platform linux/amd64,linux/arm64 --tag minty6120/opensim-robust:0.9.3.1Dev-trixie .
 
 FROM mcr.microsoft.com/dotnet/runtime:8.0
 
 #ARG DOWNLOAD_URL=http://opensimulator.org/dist/opensim-0.9.3.0.zip
-ARG FILE_NAME=opensim-0.9.3.0.zip
+ARG FILE_NAME=opensim-0.9.3.1Dev.zip
 
 COPY ${FILE_NAME} /tmp/opensim.zip
 
