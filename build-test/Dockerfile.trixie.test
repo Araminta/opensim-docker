@@ -4,7 +4,7 @@
 FROM debian:trixie-slim
 
 #ARG DOWNLOAD_URL=http://opensimulator.org/dist/opensim-0.9.3.0.zip
-ARG FILE_NAME=opensim-dev.zip
+ARG FILE_NAME=opensim-test.zip
 
 COPY ${FILE_NAME} /tmp/opensim.zip
 
