@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# docker buildx build -f build-dev/Dockerfile.dev --platform linux/amd64,linux/arm64 --tag minty6120/opensim-robust:dev .
+# docker buildx build -f build-test/Dockerfile.trixie.test --platform linux/amd64,linux/arm64 --tag minty6120/opensim-robust:dotnet10-trixie-test .
 
 FROM debian:trixie-slim
 
@@ -14,14 +14,14 @@ RUN apt-get update \
     apt-utils libgdiplus libsqlite3-dev wget unzip screen nano \
   && apt-get install -y --reinstall ca-certificates \
   && update-ca-certificates \
-  && apt-get clean \
-  && rm -rf /var/lib/apt/lists/* \
   #
   && wget https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb -O packages-microsoft-prod.deb \
   && dpkg -i packages-microsoft-prod.deb \
   && rm packages-microsoft-prod.deb \
   && apt-get update \
   && apt-get install -y dotnet-runtime-10.0 \
+  && apt-get clean \
+  && rm -rf /var/lib/apt/lists/* \
   #&& wget -O /tmp/opensim.zip --user-agent="Mozilla/5.0" ${DOWNLOAD_URL} \
   && unzip -q -o /tmp/opensim.zip -d /opt \
   && rm -rf /tmp/opensim.zip
